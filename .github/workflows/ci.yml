@@ -65,3 +65,14 @@ jobs:
       - run: npm run package
       - name: Install and use the app in Nextcloud ${{ matrix.nextcloud }}
         run: scripts/smoke-test.sh ${{ matrix.nextcloud }}-apache
+
+  # The only check that branch protection requires, so the matrix can change freely
+  ci-success:
+    if: always()
+    needs: [javascript, metadata, php, nextcloud]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that every job succeeded
+        env:
+          FAILED: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}
+        run: test "$FAILED" = false

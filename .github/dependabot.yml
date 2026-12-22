@@ -15,3 +15,7 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    ignore:
+      # Must match the version bundled with Nextcloud
+      - dependency-name: doctrine/dbal
+        update-types: ['version-update:semver-major']
