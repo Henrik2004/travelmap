@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Keep track of the countries you have visited on your own Nextcloud.">
+  <title>Travel Map for Nextcloud</title>
+  <link rel="icon" href="img/app-dark.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --text: light-dark(#222, #ebebeb);
+      --muted: light-dark(#5c5c5c, #a8a8a8);
+      --background: light-dark(#fff, #171717);
+      --border: light-dark(#dbdbdb, #3b3b3b);
+      --primary: light-dark(#00679e, #4cb2ff);
+      --on-primary: light-dark(#fff, #00121f);
+    }
+    * { box-sizing: border-box; }
+    body {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 64px 24px 32px;
+      background: var(--background);
+      color: var(--text);
+      font: 17px/1.6 system-ui, sans-serif;
+    }
+    h1 { margin: 0; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.15; }
+    h2 { margin: 64px 0 16px; font-size: 1.5rem; }
+    a { color: var(--primary); }
+    a:focus-visible { outline: 2px solid; outline-offset: 3px; }
+    .lead { max-width: 60ch; margin: 12px 0 24px; color: var(--muted); font-size: 1.2rem; }
+    .links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-bottom: 40px; }
+    .button { padding: 10px 20px; border-radius: 8px; background: var(--primary); color: var(--on-primary); font-weight: 600; text-decoration: none; }
+    img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; }
+    li { margin-bottom: 6px; }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: 24px; }
+    figure { margin: 0; }
+    figcaption { margin-top: 8px; color: var(--muted); }
+    footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Travel Map for Nextcloud</h1>
+    <p class="lead">Keep track of the countries you have visited, on your own server.</p>
+    <p class="links">
+      <a class="button" href="demo/">Try the demo</a>
+      <a href="https://github.com/Henrik2004/travelmap">Source code</a>
+      <a href="https://github.com/Henrik2004/travelmap/releases/latest">Download</a>
+    </p>
+    <picture>
+      <source srcset="screenshots/dark.png" media="(prefers-color-scheme: dark)">
+      <img src="screenshots/map.png" width="1440" height="900" fetchpriority="high" alt="World map in Nextcloud with visited countries highlighted">
+    </picture>
+
+    <h2>What it does</h2>
+    <ul>
+      <li>Mark all 195 UN member and observer states, plus popular territories, as visited, lived in or wishlist</li>
+      <li>Add the number of visits, dates and notes to each country</li>
+      <li>See your progress for the world and each continent</li>
+      <li>Export the map as PNG or SVG and back up your data as JSON</li>
+      <li>Everything stays on your Nextcloud: the map is bundled and nothing is loaded from other servers</li>
+    </ul>
+
+    <div class="shots">
+      <figure>
+        <img src="screenshots/countries.png" width="1440" height="900" loading="lazy" alt="List of countries grouped by continent">
+        <figcaption>Country list with search and filters</figcaption>
+      </figure>
+      <figure>
+        <img src="screenshots/statistics.png" width="1440" height="900" loading="lazy" alt="Statistics with progress per continent">
+        <figcaption>Statistics</figcaption>
+      </figure>
+    </div>
+
+    <h2>Requirements</h2>
+    <p>Nextcloud 33 to 35 with PHP 8.2 or newer. See the <a href="https://github.com/Henrik2004/travelmap#installation">installation guide</a>.</p>
+  </main>
+  <footer>
+    Licensed under AGPL-3.0-or-later. A community project, not affiliated with Nextcloud GmbH.
+  </footer>
+</body>
+</html>

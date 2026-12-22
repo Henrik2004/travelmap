@@ -1,0 +1,43 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the map
+        2. Click on ...
+    validations:
+      required: true
+  - type: input
+    id: app-version
+    attributes:
+      label: Travel Map version
+    validations:
+      required: true
+  - type: dropdown
+    id: nextcloud
+    attributes:
+      label: Nextcloud version
+      options: ['35', '34', '33', Other]
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and operating system
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Errors from the browser console or the Nextcloud log. Remove personal data first.
+      render: text

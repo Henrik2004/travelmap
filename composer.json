@@ -1,0 +1,35 @@
+{
+    "name": "henrik2004/travelmap",
+    "description": "Interactive map of visited countries for Nextcloud",
+    "type": "project",
+    "license": "AGPL-3.0-or-later",
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "doctrine/dbal": "^3.9",
+        "nextcloud/ocp": "dev-stable33",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "OCA\\TravelMap\\": "lib/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "OCA\\TravelMap\\Tests\\": "tests/php/",
+            "OCP\\": "vendor/nextcloud/ocp/OCP/"
+        }
+    },
+    "scripts": {
+        "lint": "find appinfo lib templates tests/php -name '*.php' -print0 | xargs -0 -n1 php -l",
+        "test": "phpunit"
+    },
+    "config": {
+        "platform": {
+            "php": "8.2.0"
+        },
+        "sort-packages": true
+    }
+}

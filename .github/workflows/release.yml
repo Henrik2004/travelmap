@@ -1,0 +1,63 @@
+name: Release
+
+# Push a tag such as v1.0.0 to build, sign and publish a release.
+# Secrets (all optional while the app is not in the store yet):
+#   APP_PRIVATE_KEY  private key belonging to the app certificate, used to sign the archive
+#   APPSTORE_TOKEN   API token from https://apps.nextcloud.com/account/token
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+
+      - name: Check that the tag matches the app version
+        run: test "$TAG" = "v$(node -p "require('./package.json').version")"
+
+      - run: npm test
+      - run: npm run package
+      - run: scripts/smoke-test.sh 35-apache
+
+      - name: Sign the archive
+        env:
+          APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+        run: |
+          if [ -z "$APP_PRIVATE_KEY" ]; then
+            echo "::notice::APP_PRIVATE_KEY is not set, the release is not signed"
+            exit 0
+          fi
+          openssl dgst -sha512 -sign <(printf '%s\n' "$APP_PRIVATE_KEY") dist/travelmap.tar.gz | openssl base64 -A > dist/travelmap.tar.gz.sig
+
+      - name: Create the GitHub release
+        run: |
+          awk -v v="${TAG#v}" '$1=="##"{p=($2==v);next} p' CHANGELOG.md > dist/notes.md
+          files=(dist/travelmap.tar.gz)
+          if [ -f dist/travelmap.tar.gz.sig ]; then files+=(dist/travelmap.tar.gz.sig); fi
+          gh release create "$TAG" "${files[@]}" --verify-tag --title "$TAG" --notes-file dist/notes.md
+
+      - name: Publish to the Nextcloud app store
+        if: ${{ !github.event.repository.private }}
+        env:
+          APPSTORE_TOKEN: ${{ secrets.APPSTORE_TOKEN }}
+        run: |
+          if [ -z "$APPSTORE_TOKEN" ] || [ ! -f dist/travelmap.tar.gz.sig ]; then
+            echo "::notice::APPSTORE_TOKEN or APP_PRIVATE_KEY is not set, skipping the app store"
+            exit 0
+          fi
+          url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/download/$TAG/travelmap.tar.gz"
+          jq -n --arg download "$url" --rawfile signature dist/travelmap.tar.gz.sig \
+            '{download: $download, signature: $signature, nightly: false}' |
+            curl -sS --fail-with-body -X POST https://apps.nextcloud.com/api/v1/apps/releases \
+              -H "Authorization: Token $APPSTORE_TOKEN" -H 'Content-Type: application/json' -d @-

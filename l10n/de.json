@@ -1,0 +1,7 @@
+{ "translations": {
+    "Travel Map" : "Reisekarte",
+    "World Map" : "Weltkarte",
+    "Countries" : "Länder",
+    "Statistics" : "Statistiken"
+},"pluralForm" :"nplurals=2; plural=(n != 1);"
+}

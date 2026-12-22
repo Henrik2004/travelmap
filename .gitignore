@@ -1,0 +1,10 @@
+/node_modules/
+/vendor/
+/dist/
+/_site/
+/.idea/
+/.phpunit.cache/
+.DS_Store
+*.key
+*.csr
+*.crt

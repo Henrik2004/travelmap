@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+js/world-data.js linguist-generated
+lib/Service/CountryCatalog.php linguist-generated
