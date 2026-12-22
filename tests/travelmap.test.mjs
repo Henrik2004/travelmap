@@ -201,6 +201,19 @@ test('dev/preview.html uses the same markup as the app template', () => {
   assert.ok(preview.includes(template), 'Copy the changed markup from templates/index.php to dev/preview.html');
 });
 
+test('all template texts are available in English and German', () => {
+  const { strings } = loadAppBundle().core;
+  assert.deepEqual(Object.keys(strings.en).sort(), Object.keys(strings.de).sort());
+
+  const template = fs.readFileSync(path.join(rootDir, 'templates/index.php'), 'utf8');
+  for (const [, key] of template.matchAll(/data-i18n(?:-label|-placeholder)?="(\w+)"/g)) {
+    assert.ok(strings.en[key], `Missing translation: ${key}`);
+  }
+  for (const [tag] of template.matchAll(/<[^>]*\splaceholder="[^>]*>/g)) {
+    assert.match(tag, /data-i18n-placeholder=/, `Placeholder is not translated: ${tag}`);
+  }
+});
+
 test('PHP CountryCatalog allowlist matches JS world-data 1:1', () => {
   const app = loadAppBundle();
   const phpSrc = fs.readFileSync(path.join(rootDir, 'lib/Service/CountryCatalog.php'), 'utf8');

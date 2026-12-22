@@ -75,6 +75,9 @@
       filterStatus: 'Status filtern',
       close: 'Schließen',
       noteTag: 'Notiz',
+      placeholderFirstVisited: 'z.B. 2019 oder 2019-07-14',
+      placeholderLastVisited: 'z.B. 2025 oder 2025-08-20',
+      placeholderNotes: 'Städte, Highlights, Erinnerungen…',
     },
     en: {
       countriesVisited: 'Countries visited',
@@ -144,6 +147,9 @@
       filterStatus: 'Filter by status',
       close: 'Close',
       noteTag: 'Note',
+      placeholderFirstVisited: 'e.g. 2019 or 2019-07-14',
+      placeholderLastVisited: 'e.g. 2025 or 2025-08-20',
+      placeholderNotes: 'Cities, highlights, memories…',
     },
   };
 
@@ -306,6 +312,7 @@
   }
 
   ns.core = {
+    strings: STRINGS,
     countryCodeToFlag: countryCodeToFlag,
     computeStats: computeStats,
     parseImportPayload: parseImportPayload,
@@ -345,7 +352,7 @@
     return {
       visits: Array.isArray(saved) ? saved : [],
       includeTerritories: Boolean(prefs.includeTerritories),
-      language: (document.documentElement.lang || navigator.language || 'de'),
+      language: (document.documentElement.lang || navigator.language || 'en'),
       standalone: true,
     };
   }
@@ -491,7 +498,7 @@
 
     var initial = loadInitialState();
     var world = ns.WORLD_DATA;
-    var lang = String(initial.language || 'de').toLowerCase().startsWith('de') ? 'de' : 'en';
+    var lang = String(initial.language || 'en').toLowerCase().startsWith('de') ? 'de' : 'en';
     var t = function (key) {
       return (STRINGS[lang] && STRINGS[lang][key]) || STRINGS.en[key] || key;
     };
@@ -535,6 +542,9 @@
       var key = el.getAttribute('data-i18n');
       if (key) el.textContent = t(key);
     });
+    rootEl.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
+      el.placeholder = t(el.getAttribute('data-i18n-placeholder'));
+    });
     rootEl.querySelectorAll('[data-i18n-label]').forEach(function (el) {
       var label = t(el.getAttribute('data-i18n-label'));
       el.setAttribute('aria-label', label);
@@ -544,7 +554,6 @@
       renderIcon(el, el.getAttribute('data-icon'));
     });
     var searchInput = document.getElementById('travelmap-search-input');
-    if (searchInput) searchInput.placeholder = t('searchPlaceholder');
 
     // Setup light-dismiss fallback for browsers lacking closedby
     setupDialogLightDismissFallback();
